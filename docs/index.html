@@ -1,1 +1,138 @@
-
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esquema elétrico — Vivenda</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brandmark">E</div><div class="brand">eletro.planta</div>
+    <div class="project"><strong id="projectTitle">Nenhum projeto aberto</strong><small id="projectSubtitle">Seleciona a imagem e o JSON do projeto</small></div>
+    <div class="grow"></div><div class="saved" id="saveState"><i></i> Sem projeto aberto</div>
+    <button class="topbtn" id="themeToggle" aria-label="Ativar modo escuro" aria-pressed="false">◐ Modo escuro</button><button class="topbtn" id="openProjectBtn" title="Seleciona a imagem da planta e o JSON correspondente no mesmo gestor de ficheiros">Abrir Imagem + JSON</button><button class="topbtn" id="exportPdfBtn" disabled>Exportar PDF</button><button class="topbtn primary" id="saveBtn" disabled>Guardar</button>
+  </header>
+  <main class="main">
+    <aside class="left">
+      <div class="section-label">Folha ativa</div>
+      <div class="sheet"><span class="dot"></span><span>Planta térrea <small style="display:block;color:var(--muted);margin-top:2px">Imagem base · V0.2</small></span></div>
+      <div class="section-label">Ferramentas</div>
+      <button class="tool active" data-tool="select"><span class="glyph">↖</span>Selecionar</button>
+      <button class="tool" data-tool="light"><span class="glyph">⊗</span>Ponto de luz</button>
+      <button class="tool" data-tool="socket"><span class="glyph">⊙</span>Tomada</button>
+      <button class="tool" data-tool="switch"><span class="glyph">◇</span>Interruptor</button>
+      <details class="equipment-details">
+        <summary class="tool equipment-summary" data-tool="appliance"><span class="glyph">□</span>Equipamentos<span class="caret">▾</span></summary>
+        <div class="equipment-tools">
+          <button class="tool equipment-tool" data-tool="tv"><span class="glyph equipment-glyph" style="background:#8e44ad;color:#fff;border-color:#8e44ad">▣</span>TV</button>
+          <button class="tool equipment-tool" data-tool="induction"><span class="glyph equipment-glyph" style="background:#c0392b;color:#fff;border-color:#c0392b">▣</span>Placa de Indução</button>
+          <button class="tool equipment-tool" data-tool="oven"><span class="glyph equipment-glyph" style="background:#d35400;color:#fff;border-color:#d35400">▣</span>Forno</button>
+          <button class="tool equipment-tool" data-tool="microwave"><span class="glyph equipment-glyph" style="background:#16a085;color:#fff;border-color:#16a085">▣</span>Micro-ondas</button>
+          <button class="tool equipment-tool" data-tool="fridge"><span class="glyph equipment-glyph" style="background:#2980b9;color:#fff;border-color:#2980b9">▣</span>Frigorífico</button>
+          <button class="tool equipment-tool" data-tool="heat-pump"><span class="glyph equipment-glyph" style="background:#27ae60;color:#fff;border-color:#27ae60">▣</span>Bomba de Calor</button>
+          <button class="tool equipment-tool" data-tool="dishwasher"><span class="glyph equipment-glyph" style="background:#f39c12;color:#fff;border-color:#f39c12">▣</span>Máquina de Lavar Louça</button>
+          <button class="tool equipment-tool" data-tool="washing-machine"><span class="glyph equipment-glyph" style="background:#7f8c8d;color:#fff;border-color:#7f8c8d">▣</span>Máquina de Lavar Roupa</button>
+        </div>
+      </details>
+      <button class="tool" data-tool="route"><span class="glyph">⌁</span>Percurso de cabo</button>
+      <div class="toolhint" id="toolHint">Seleciona um símbolo na planta para editar os seus dados.</div>
+      <div class="section-label">Camadas</div>
+      <label class="layer"><span class="layer-name"><i class="swatch" style="background:#23844f"></i>Iluminação</span><input class="toggle" type="checkbox" data-layer="light" checked></label>
+      <label class="layer"><span class="layer-name"><i class="swatch" style="background:#2672b8"></i>Tomadas</span><input class="toggle" type="checkbox" data-layer="socket" checked></label>
+      <details class="equipment-layer-details">
+        <summary class="layer layer-summary"><span class="layer-name"><i class="swatch" style="background:#d88925"></i>Equipamentos</span><input class="toggle" type="checkbox" data-layer="appliance" checked><span class="caret">▾</span></summary>
+        <div class="layer-tree" aria-label="Equipamentos">
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="tv" checked><span>TV</span></label>
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="induction" checked><span>Placa de Indução</span></label>
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="oven" checked><span>Forno</span></label>
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="microwave" checked><span>Micro-ondas</span></label>
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="fridge" checked><span>Frigorífico</span></label>
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="heat-pump" checked><span>Bomba de Calor</span></label>
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="dishwasher" checked><span>Máquina de Lavar Louça</span></label>
+          <label class="tree-item"><input class="toggle tree-check" type="checkbox" data-equipment="washing-machine" checked><span>Máquina de Lavar Roupa</span></label>
+        </div>
+      </details>
+      <label class="layer"><span class="layer-name"><i class="swatch" style="background:#8757c6"></i>Dados / TV</span><input class="toggle" type="checkbox" data-layer="data" checked></label>
+      <label class="layer"><span class="layer-name"><i class="swatch" style="background:#52605a"></i>Arquitetura</span><input class="toggle" type="checkbox" data-layer="architecture" checked></label>
+    </aside>
+    <section class="workspace">
+      <div class="toolbar">
+        <div class="toolbar-group"><button class="toolchip" id="undoBtn">↶ Desfazer</button><button class="toolchip" id="clearRouteBtn">Cancelar desenho</button></div>
+        <div class="toolbar-group"><button class="toolchip" id="finishRouteBtn">Concluir percurso</button></div>
+        <span class="toolbar-note" id="coordLabel">Clique na planta para inserir ou ligar pontos</span>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="empty-project" id="emptyProject">Abre um projecto e seleciona a imagem da planta para começar.</div>
+        <div class="drawing" id="drawing" hidden>
+          <span class="canvas-tag">PLANTA ARQUITETÓNICA · proposta editável</span>
+          <svg id="plan" viewBox="0 0 2325 2133" role="img" aria-label="Planta com esquema editável" xmlns="http://www.w3.org/2000/svg">
+            <image class="plan-base" id="baseImage" href="" x="0" y="0" width="2325" height="2133" preserveAspectRatio="none"/>
+            <rect class="plan-hit" x="0" y="0" width="2325" height="2133" id="hitArea"/>
+            <g id="routes"></g><g id="draftLayer"></g><g id="points"></g>
+          </svg>
+        </div>
+        <div class="zoombar"><button id="zoomOut" aria-label="Diminuir zoom">−</button><button id="zoomValue">100%</button><button id="zoomIn" aria-label="Aumentar zoom">+</button><button id="zoomFit" aria-label="Ajustar à janela">⌗</button></div>
+        <div class="toast" id="toast"></div>
+      </div>
+      <div class="statusbar"><div class="status-left"><span id="modeStatus">Modo: selecionar</span><span id="pointCount">0 pontos</span><span>Unidades: não confirmadas</span></div><div class="status-right"><span id="coords">x — · y —</span><span id="zoomStatus">100%</span></div></div>
+    </section>
+    <aside class="right">
+      <div class="section-label">Propriedades</div>
+      <div id="inspector">
+        <div class="property-title">Nenhum elemento selecionado</div>
+        <div class="property-sub">Seleciona um símbolo ou adiciona um ponto.</div>
+        <div class="empty">Os pontos e percursos são uma proposta de estudo. A posição final, os circuitos e o dimensionamento técnico devem ser confirmados antes da execução.</div>
+      </div>
+      <div class="colorline"></div>
+      <div class="section-label">Resumo do projeto</div>
+      <div class="inspector-card"><strong style="font-size:10px">Alimentações previstas</strong><small>Placa, frigorífico, máquinas, forno e micro-ondas — posições ainda provisórias.</small></div>
+      <div class="inspector-card"><strong style="font-size:10px">Percursos</strong><small>Traçado conceptual pelo teto/perímetro, com descidas aos pontos.</small></div>
+    </aside>
+  </main>
+</div>
+<dialog id="imageDialog" class="image-dialog">
+  <form method="dialog" id="imageDialogForm">
+    <h2>Seleccionar imagem</h2>
+    <p>Escolhe a imagem da planta que queres editar.</p>
+    <select id="imageChoice" required></select>
+    <div class="dialog-actions"><button class="topbtn" value="cancel">Cancelar</button><button class="topbtn primary" id="confirmImageBtn" value="open">Abrir imagem</button></div>
+  </form>
+</dialog>
+<dialog id="pdfConfirmDialog" class="image-dialog pdf-confirm-dialog">
+  <form method="dialog" id="pdfConfirmForm">
+    <h2>Exportar PDF</h2>
+    <p id="pdfConfirmText">Gerar o PDF com as camadas ativas e descarregar?</p>
+    <div class="dialog-actions">
+      <button class="topbtn" value="cancel" id="pdfCancelBtn">Cancelar</button>
+      <button class="topbtn primary" value="download" id="pdfDownloadBtn">Descarregar PDF</button>
+    </div>
+  </form>
+</dialog>
+<div class="pdf-print-sheet" id="pdfPrintSheet" aria-hidden="true">
+  <header class="pdf-header">
+    <div>
+      <h1>ESQUEMA PRELIMINAR DE CABOS — VIVENDA</h1>
+      <p>Exportado com as camadas ativas · estudo preliminar, sem escala elétrica confirmada</p>
+    </div>
+    <strong id="pdfSheetVersion">PDF</strong>
+  </header>
+  <div class="pdf-body">
+    <div class="pdf-plan-wrap" id="pdfPlanWrap"></div>
+    <aside class="pdf-side">
+      <h2>LEGENDA E CRITÉRIOS</h2>
+      <ul class="pdf-legend" id="pdfLegend"></ul>
+      <p id="pdfNotes"></p>
+      <p class="pdf-warning">ESTUDO PRELIMINAR — NÃO EXECUTAR DIRETAMENTE</p>
+    </aside>
+  </div>
+  <footer><span>Desenho sobre imagem rasterizada; símbolos e percursos são aproximações para revisão.</span><span id="pdfFooterVersion">V0.2</span></footer>
+</div>
+<script src="./jspdf.min.js" defer></script>
+<input id="projectFileInput" type="file" accept="image/*,.json" multiple hidden>
+<script src="./project-store.js" defer></script>
+<script src="./image-project.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>
